@@ -410,6 +410,7 @@ function App() {
               boardWidth={boardWidth}
               boardOrientation={playerColor === 'w' ? 'white' : 'black'}
               arePiecesDraggable={!boardLocked}
+              onPromotionCheck={() => false}
               customDarkSquareStyle={{ backgroundColor: '#7c8a6e' }}
               customLightSquareStyle={{ backgroundColor: '#eef0e6' }}
               customBoardStyle={{ borderRadius: '10px', boxShadow: '0 12px 32px rgba(0,0,0,0.35)' }}
@@ -436,27 +437,6 @@ function App() {
               </div>
             )}
 
-            {pendingPromotion && (
-              <div className="board-overlay" onClick={cancelPromotion}>
-                <div className="board-overlay-card" onClick={(e) => e.stopPropagation()}>
-                  <p className="result-subtitle">Promote to</p>
-                  <div className="promotion-options">
-                    {(['q', 'r', 'b', 'n'] as PromotionPiece[]).map((piece) => (
-                      <button
-                        key={piece}
-                        type="button"
-                        className="promotion-option"
-                        onClick={() => selectPromotion(piece)}
-                        aria-label={PROMOTION_NAMES[piece]}
-                        title={PROMOTION_NAMES[piece]}
-                      >
-                        {PROMOTION_GLYPHS[pendingPromotion.color][piece]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
 
           <div className="history-panel">
@@ -479,6 +459,28 @@ function App() {
           {statusText}
         </div>
       </div>
+
+      {pendingPromotion && (
+        <div className="promotion-modal" onClick={cancelPromotion}>
+          <div className="board-overlay-card" onClick={(e) => e.stopPropagation()}>
+            <p className="result-subtitle">Promote to</p>
+            <div className="promotion-options">
+              {(['q', 'r', 'b', 'n'] as PromotionPiece[]).map((piece) => (
+                <button
+                  key={piece}
+                  type="button"
+                  className="promotion-option"
+                  onClick={() => selectPromotion(piece)}
+                  aria-label={PROMOTION_NAMES[piece]}
+                  title={PROMOTION_NAMES[piece]}
+                >
+                  {PROMOTION_GLYPHS[pendingPromotion.color][piece]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
